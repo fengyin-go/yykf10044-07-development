@@ -70,6 +70,10 @@
       </tbody>
     </table></div>
 
+    <TransplantHandoverPanel v-if="meta.key === 'transplant'" @changed="reload" />
+    <WaterHandoverPanel v-else-if="meta.key === 'water'" @changed="reload" />
+    <SeedlingHandoverPanel v-else-if="meta.key === 'seedling'" @changed="reload" />
+
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
@@ -104,6 +108,9 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import TransplantHandoverPanel from './module-panels/TransplantHandoverPanel.vue'
+import WaterHandoverPanel from './module-panels/WaterHandoverPanel.vue'
+import SeedlingHandoverPanel from './module-panels/SeedlingHandoverPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
